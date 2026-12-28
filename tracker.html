@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEC Tracker | Clarke Enterprise Solutions</title><meta name="description" content="Live Northeast Corridor train tracker.">
+<link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
+<body><header class="site"></header><main>
+<section class="hero"><h1>NEC Tracker</h1>
+<p>A live view of Northeast Corridor trains with a travel assistant and decision-support demos.</p>
+<a class="btn" data-tracker target="_blank" rel="noopener">Launch the tracker</a></section>
+<h2>What's inside</h2>
+<div class="grid">
+<div class="card"><h3>Live map</h3><p>Trains from the live Amtraker feed, filtered to the NEC.</p></div>
+<div class="card"><h3>Travel assistant</h3><p>A RAG-based chatbot for NEC travel questions.</p></div>
+<div class="card"><h3>Illustrative scenarios</h3><p>Degraded-mode and recommend-only demos for research interviews. Values are labeled observed, inferred or modeled.</p></div>
+<div class="card"><h3>Future-work simulators</h3><p>Reinforcement-learning and A/B comparison views, exploratory only.</p></div>
+</div>
+<p class="note">Independent project. Not affiliated with Amtrak. It does not show Amtrak or PTC internal data.</p>
+<h2>Embedded view</h2>
+<iframe id="frame" title="NEC Tracker" style="width:100%;height:720px;border:1px solid var(--line);border-radius:12px;background:#fff"></iframe>
+<script>document.addEventListener("DOMContentLoaded",()=>{document.getElementById("frame").src=SITE.trackerUrl});</script>
+</main><footer></footer></body></html>
