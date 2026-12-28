@@ -2,7 +2,7 @@
 <title>Assistant | Clarke Enterprise Solutions</title><meta name="description" content="Ask about Cecil Clarke's expertise, background and research.">
 <link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script>
 <style>#log{min-height:240px;max-height:520px;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
-.msg{margin:10px 0;padding:10px 14px;border-radius:10px;max-width:90%}.u{background:#16315a;margin-left:auto;width:fit-content}.a{background:#0f1a2d;border:1px solid var(--line)}
+.msg p{white-space:pre-line;margin:6px 0}.msg{margin:10px 0;padding:10px 14px;border-radius:10px;max-width:90%}.u{background:#16315a;margin-left:auto;width:fit-content}.a{background:#0f1a2d;border:1px solid var(--line)}
 .src{font-size:12px;color:var(--muted);margin-top:6px}form{display:flex;gap:8px;margin-top:12px}input{flex:1;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:16px}button{padding:10px 18px;border:0;border-radius:8px;background:var(--accent);color:#04101f;font-weight:600;cursor:pointer}
 .chips button{background:transparent;color:var(--text);border:1px solid var(--line);font-weight:400;margin:4px 6px 0 0;padding:6px 12px}</style></head>
 <body><header class="site"></header><main>
@@ -14,20 +14,40 @@
 <form id="f"><input id="q" placeholder="e.g. What is his dissertation about?" autocomplete="off" aria-label="Question"><button>Ask</button></form>
 </main><footer></footer>
 <script>
-const STOP=new Set("a an the of and or to in on for is are was were be his her he she it its with what which who how do does did about tell me cecil clarke can you your".split(" "));
+const STOP=new Set("a an the of and or to in on for is are was were be his her he she it its with what which who how do does did about tell me cecil clarke can you your i my have has had am any".split(" "));
 const tok=s=>s.toLowerCase().replace(/[^a-z0-9+#.\s-]/g," ").split(/\s+/).map(w=>w.replace(/^[.-]+|[.-]+$/g,"")).filter(w=>w&&!STOP.has(w)).map(w=>w.length>3?w.replace(/(ing|ed|es|s)$/,""):w);
 let docs=[],df={},avg=0;
-fetch("kb/kb.json").then(r=>r.json()).then(k=>{docs=k.map(d=>{const t=tok(d.title+" "+d.title+" "+d.text);const tf={};t.forEach(w=>tf[w]=(tf[w]||0)+1);Object.keys(tf).forEach(w=>df[w]=(df[w]||0)+1);return{...d,tf,len:t.length}});avg=docs.reduce((a,d)=>a+d.len,0)/docs.length});
+fetch("kb/kb.json").then(r=>r.json()).then(k=>{docs=k.map(d=>{const t=tok((d.title+" ").repeat(2)+(d.q+" ").repeat(2)+d.text);const tf={};t.forEach(w=>tf[w]=(tf[w]||0)+1);Object.keys(tf).forEach(w=>df[w]=(df[w]||0)+1);return{...d,tf,len:t.length}});avg=docs.reduce((a,d)=>a+d.len,0)/docs.length});
 function search(q){const qs=tok(q),N=docs.length;return docs.map(d=>{let s=0;qs.forEach(w=>{const f=d.tf[w]||0;if(!f)return;const idf=Math.log(1+(N-df[w]+.5)/(df[w]+.5));s+=idf*f*2.2/(f+1.2*(.25+.75*d.len/avg))});return{d,s}}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s)}
+// Career facts used for computed answers.
+const CAREER={start:[2007,5],tech:[2013,12],cloud:[2023,2]};
+function yrs(m,now=new Date()){return Math.floor(((now.getFullYear()-m[0])*12+(now.getMonth()+1-m[1]))/12)}
+function yearsAnswer(now=new Date()){
+ return {title:"Years of experience",status:"current",src:"experience",text:
+ `Cecil's career began in May ${CAREER.start[0]}, about ${yrs(CAREER.start,now)} years ago. Counting only hands-on database, systems and cyber engineering, which started in December ${CAREER.tech[0]}, that is about ${yrs(CAREER.tech,now)} years. Professional AWS cloud work started in February ${CAREER.cloud[0]}, about ${yrs(CAREER.cloud,now)} years.
+The earliest roles (2007–2013) were records, data and technician work, so the right "IT experience" figure depends on how you count.`}}
+const INTENTS=[[/(how (many|long)|number of).*(year|experience)|years?.*(experience|in (it|tech))|experience.*(how long|years)/i,()=>yearsAnswer()]];
+// Broad questions that keyword ranking handles poorly: route straight to one passage.
+const TOPICS=[[/certif|credential|badge|credly/i,"certs"],[/(what|which).*(experience|background)|work (history|experience)|where.*work(ed)?|career|employer|past jobs?/i,"experience"],[/dissertation|thesis/i,"research"]];
+function topicDoc(q){for(const [re,id] of TOPICS) if(re.test(q)) return docs.find(d=>d.id===id)}
 const log=document.getElementById("log");
-const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":">"}[c]));
 const link=s=>esc(s).replace(/(https?:\/\/[^\s)]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
 function add(c,h){const m=document.createElement("div");m.className="msg "+c;m.innerHTML=h;log.appendChild(m);log.scrollTop=log.scrollHeight}
+const card=(d,id)=>`<p><strong>${esc(d.title)}</strong> ${d.status==="planned"?'<span class="tag warn">planned</span>':""}
+${link(d.text)}</p>`;
+function answer(q){
+ for(const [re,fn] of INTENTS) if(re.test(q)){const d=fn();return{html:card(d),src:d.src}}
+ const t=topicDoc(q);if(t)return{html:card(t),src:t.id};
+ const r=search(q);
+ if(!r.length||r[0].s<1) return null;
+ const keep=[r[0]];if(r[1]&&r[1].s>=0.85*r[0].s)keep.push(r[1]);
+ return{html:keep.map(x=>card(x.d)).join(""),src:keep.map(x=>x.d.id).join(", ")}}
 function ask(q){q=q.trim();if(!q)return;add("u",esc(q));if(!docs.length){add("a","Still loading, try again.");return}
- const r=search(q).slice(0,2);
- if(!r.length||r[0].s<1){add("a",'I don\'t have that in my knowledge base. Try asking about experience, certifications, research, the tracker or quantum, or reach Cecil on <a data-linkedin href="'+SITE.linkedin+'" target="_blank" rel="noopener">LinkedIn</a>.');return}
- add("a",r.map(x=>`<p><strong>${esc(x.d.title)}</strong> ${x.d.status==="planned"?'<span class="tag warn">planned</span>':""}<br>${link(x.d.text)}</p>`).join("")+`<div class="src">Source: ${r.map(x=>x.d.id).join(", ")}</div>`)}
+ const a=answer(q);
+ if(!a){add("a",'I don\'t have that in my knowledge base. Try asking about experience, certifications, research, the tracker or quantum, or reach Cecil on <a href="'+SITE.linkedin+'" target="_blank" rel="noopener">LinkedIn</a>.');return}
+ add("a",a.html+`<div class="src">Source: ${a.src}</div>`)}
 document.getElementById("f").onsubmit=e=>{e.preventDefault();const i=document.getElementById("q");ask(i.value);i.value=""};
-["What does he do now?","Which certifications does he hold?","What is the dissertation about?","What is the NEC Tracker?","What is his AWS experience?","Is quantum part of his work?"].forEach(t=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>ask(t);document.getElementById("chips").appendChild(b)});
+["How many years of experience?","What experience does he have?","What does he do now?","Which certifications does he hold?","What is the dissertation about?","Database experience?","AI and ML experience?","Is quantum part of his work?"].forEach(t=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>ask(t);document.getElementById("chips").appendChild(b)});
 add("a","Hi. Ask about Cecil's background, expertise, research or projects.");
 </script></body></html>
