@@ -31,11 +31,10 @@ const INTENTS=[[/(how (many|long)|number of).*(year|experience)|years?.*(experie
 const TOPICS=[[/certif|credential|badge|credly/i,"certs"],[/(what|which).*(experience|background)|work (history|experience)|where.*work(ed)?|career|employer|past jobs?/i,"experience"],[/dissertation|thesis/i,"research"]];
 function topicDoc(q){for(const [re,id] of TOPICS) if(re.test(q)) return docs.find(d=>d.id===id)}
 const log=document.getElementById("log");
-const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":">"}[c]));
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"\x26amp;","<":"\x26lt;",">":"\x26gt;"}[c]));
 const link=s=>esc(s).replace(/(https?:\/\/[^\s)]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
 function add(c,h){const m=document.createElement("div");m.className="msg "+c;m.innerHTML=h;log.appendChild(m);log.scrollTop=log.scrollHeight}
-const card=(d,id)=>`<p><strong>${esc(d.title)}</strong> ${d.status==="planned"?'<span class="tag warn">planned</span>':""}
-${link(d.text)}</p>`;
+const card=(d,id)=>`<p><strong>${esc(d.title)}</strong> ${d.status==="planned"?'<span class="tag warn">planned</span>':""}<br>${link(d.text).replace(/ • /g,"<br>• ")}</p>`;
 function answer(q){
  for(const [re,fn] of INTENTS) if(re.test(q)){const d=fn();return{html:card(d),src:d.src}}
  const t=topicDoc(q);if(t)return{html:card(t),src:t.id};
