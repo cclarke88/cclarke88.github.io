@@ -1,86 +1,29 @@
 [
- {
-  "id": "summary",
-  "title": "Professional summary",
-  "status": "current",
-  "text": "Cecil Clarke Jr., CISSP, is an enterprise architect and doctoral researcher with experience delivering secure, scalable, cloud-native solutions across the intelligence community, government and commercial sectors. His work spans enterprise architecture, AI/ML platforms, generative AI, agentic AI, data engineering and cybersecurity. He founded Clarke Enterprise Solutions. His research focus is trusted, human-supervised agentic AI for critical infrastructure and rail."
- },
- {
-  "id": "current-roles",
-  "title": "Current roles and job now",
-  "status": "current",
-  "text": "What Cecil does now, his current job and present work. Since March 2025 Cecil is a Senior Systems Engineer and TTO lead at RealmOne in Hanover, MD. He designs highly available PostgreSQL platforms on AWS (RDS, EC2, S3), tunes SQL performance, builds cloud-native data pipelines for analytics and AI/ML, and implements security, disaster recovery, backup, replication and monitoring. Since January 2025 he is an Adjunct Professor in the Department of Computer Science at Middle Georgia State University, teaching blockchain, AI in finance, financial data analytics, cybersecurity in digital payments and cloud-native architectures."
- },
- {
-  "id": "aws",
-  "title": "Amazon Web Services experience",
-  "status": "current",
-  "text": "From February 2023 to February 2025 Cecil was an Enterprise Account Engineer at AWS in Annapolis Junction, MD. He guided enterprise customers in planning, building and deploying cloud solutions, led design of complex AWS architectures for scalability, reliability and cost efficiency, and promoted adoption of services such as EC2, S3, DynamoDB, RDS, Lambda, SageMaker, ECS/EKS, GuardDuty, Systems Manager, CodePipeline, IoT and EMR. He built an XGBoost-based product that analyzes binary-level file data to detect corruption."
- },
- {
-  "id": "mission",
-  "title": "Intelligence community and defense contractor experience",
-  "status": "current",
-  "text": "Cecil was a Senior Systems Engineer at Acclaim Technical Services (2021-2023) and Principal Cyber Systems Engineer at Northrop Grumman (2019-2021). He worked with Cybersecurity Directorate data stewards on end-to-end dataflows, system architectures and assessments, automated XML parsing in Python, built software signatures in C++, managed a centralized metadata repository, and led technical direction for data science and engineering."
- },
- {
-  "id": "early",
-  "title": "Earlier career",
-  "status": "current",
-  "text": "Before 2019 Cecil worked as a database administrator (Oracle, MySQL, business continuity and disaster recovery) at Engineering Solutions, a software engineer (Java, data provenance) at Nyla Technology Solutions, a systems engineer and SETA at Vencore, a database engineer at Xcelerate Solutions, and in data analyst and technician roles at Forfeiture Support Associates, the National Archives, SAIC and FedEx."
- },
- {
-  "id": "education",
-  "title": "Education",
-  "status": "current",
-  "text": "Cecil holds an M.S. in Information Technology (2018) and a B.S. in Software Development and Security (2021) from University of Maryland Global Campus, both with Upsilon Pi Epsilon honors, and a B.A. in American Studies from the University of Maryland (2010). He is a doctoral candidate at Middle Georgia State University. The doctorate is in progress and not yet awarded. Does he have a doctorate, PhD or doctor degree? Not yet: the doctoral degree is in progress."
- },
- {
-  "id": "certs",
-  "title": "Certifications and expiration dates",
-  "status": "credential",
-  "text": "AWS Certified Generative AI Developer - Professional (valid through June 2029). AWS Certified Machine Learning - Specialty (August 2027). AWS Certified Solutions Architect - Professional (October 2027). AWS Certified Developer - Associate (July 2027). AWS Certified Solutions Architect - Associate (October 2027). CISSP (April 2029). Verify on Credly: https://www.credly.com/users/cecil-clarke/badges"
- },
- {
-  "id": "skills",
-  "title": "Technical skills",
-  "status": "current",
-  "text": "Cloud and AWS: Well-Architected Framework, multi-account governance, cloud security, high availability, cost optimization, CloudFormation, CI/CD, serverless, Bedrock, SageMaker. GenAI: LangChain, retrieval-augmented generation, prompt engineering, LoRA fine-tuning, multi-agent systems, agent orchestration, tool calling, memory management. Data: PostgreSQL, Oracle, MySQL, Pandas, NumPy, pgvector, OpenSearch. Programming: Python, SQL, C++, Java. Rust is a language he is currently learning, not a claimed strength."
- },
- {
-  "id": "research",
-  "title": "Doctoral research",
-  "status": "planned",
-  "text": "Dissertation title: Agentic AI for Human-Supervised Command and Control of Northeast Corridor High-Speed Rail. Design: qualitative exploratory case study of conceptual feasibility, using document analysis and 12-18 semi-structured expert interviews (engineers, dispatchers, PTC and signal engineers, safety and human-factors experts). The output is a conceptual architecture. The use case is degraded-mode guidance for the locomotive engineer on Acela. The agent is recommend-only: it never issues traction or brake commands and never changes or acknowledges PTC. The engineer keeps authority. The research makes no claims about performance, safety or workload benefits. Simulation and quantitative evaluation are future work."
- },
- {
-  "id": "tracker",
-  "title": "NEC Tracker project",
-  "status": "current",
-  "text": "The NEC Tracker is a live Northeast Corridor train tracker built on the Amtraker feed. It includes a RAG-based travel assistant, service alerts derived from the live feed, and illustrative scenarios (degraded-mode guidance and recommend-only corridor decision support) used to prompt expert interviews. Scenario values are labeled observed, inferred or modeled, and the tracker is never used as research evidence. Reinforcement-learning simulator and A/B comparison views are future-work exploration. It is an independent project and not affiliated with Amtrak."
- },
- {
-  "id": "hmas",
-  "title": "Exploratory idea: hierarchical multi-agent architecture",
-  "status": "planned",
-  "text": "An exploratory direction, not a built or validated system: a tiered multi-agent architecture modeled on a rail dispatch center, with supervisory agents at the command center, optional zone agents, and small onboard agents fed by crew as additional humans in the loop. A further idea places agents at wayside nodes such as signals and detectors, with digital twin realization. Open concerns include communication limits, combinatorial complexity and training tractability. PTC remains the safety floor that agents cannot override."
- },
- {
-  "id": "quantum",
-  "title": "Interest in quantum and rail",
-  "status": "planned",
-  "text": "Cecil is exploring quantum-related ideas for high-speed rail: quantum annealing or QAOA for scheduling, post-quantum cryptography for signaling links, quantum sensing for positioning backup, and quantum-inspired classical optimizers as a benchmark. None has shown a proven advantage over classical methods in rail today. See the Quantum page."
- },
- {
-  "id": "focus",
-  "title": "Focus areas",
-  "status": "planned",
-  "text": "Cecil's stated focus areas are trusted agentic AI, autonomous railway systems and safety-critical digital twins, with an emphasis on secure, responsible AI in highly regulated environments."
- },
- {
-  "id": "contact",
-  "title": "Contact",
-  "status": "current",
-  "text": "Connect with Cecil on LinkedIn: https://www.linkedin.com/in/cecilclarke/"
- }
+ {"id":"summary","title":"Professional summary","status":"current","text":"Cecil Clarke Jr., CISSP, is an enterprise architect and doctoral researcher with experience delivering secure, scalable, cloud-native solutions across the intelligence community, government and commercial sectors. His work spans enterprise architecture, AI/ML platforms, generative AI, agentic AI, data engineering and cybersecurity. He founded Clarke Enterprise Solutions. His research focus is trusted, human-supervised agentic AI for critical infrastructure and rail.","q":"who is Cecil, tell me about him, introduce, overview, background"},
+ {"id":"experience","title":"Career timeline","status":"current","text":"Cecil's career, by era:
+• 2007–2013: records, data and technician roles (SAIC, FedEx, National Archives, Forfeiture Support Associates).
+• 2013–2019: database and systems engineering (Xcelerate Solutions, Vencore, Nyla Technology Solutions, Engineering Solutions).
+• 2019–2023: cyber systems engineering for the intelligence community (Northrop Grumman, Acclaim Technical Services).
+• 2023–2025: Enterprise Account Engineer at Amazon Web Services.
+• 2025–present: Senior Systems Engineer and TTO lead at RealmOne, Adjunct Professor at Middle Georgia State University, and doctoral candidate.","q":"what experience do I have, work history, career, jobs, employers, roles, resume, professional experience, where has he worked"},
+ {"id":"current-roles","title":"Current roles","status":"current","text":"Since March 2025 Cecil is a Senior Systems Engineer and TTO lead at RealmOne in Hanover, MD. He designs highly available PostgreSQL platforms on AWS (RDS, EC2, S3), tunes SQL performance, builds cloud-native data pipelines for analytics and AI/ML, and implements security, disaster recovery, backup, replication and monitoring. Since January 2025 he is an Adjunct Professor in the Department of Computer Science at Middle Georgia State University, teaching blockchain, AI in finance, financial data analytics, cybersecurity in digital payments and cloud-native architectures.","q":"what does he do now, current job, present role, employer today, currently working, what is he working on, working on now, current projects, busy with"},
+ {"id":"aws","title":"Amazon Web Services role","status":"current","text":"From February 2023 to February 2025 Cecil was an Enterprise Account Engineer at AWS in Annapolis Junction, MD. He guided enterprise customers in planning, building and deploying cloud solutions, led design of complex AWS architectures for scalability, reliability and cost efficiency, and promoted adoption of services such as EC2, S3, DynamoDB, RDS, Lambda, SageMaker, ECS/EKS, GuardDuty, Systems Manager, CodePipeline, IoT and EMR. He built an XGBoost-based product that analyzes binary-level file data to detect corruption.","q":"AWS job, Amazon, enterprise account engineer, customers, cloud architect"},
+ {"id":"mission","title":"Intelligence community and defense contractor work","status":"current","text":"Cecil was a Senior Systems Engineer at Acclaim Technical Services (2021-2023) and Principal Cyber Systems Engineer at Northrop Grumman (2019-2021). He worked with Cybersecurity Directorate data stewards on end-to-end dataflows, system architectures and assessments, automated XML parsing in Python, built software signatures in C++, managed a centralized metadata repository, and led technical direction for data science and engineering.","q":"Northrop Grumman, Acclaim, intelligence community, government, mission, cybersecurity directorate, defense, clearance work"},
+ {"id":"databases","title":"Database experience","status":"current","text":"Cecil has worked with databases since 2013. He was a database engineer at Xcelerate Solutions (modeling, performance analysis, access control), a database administrator at Engineering Solutions (Oracle and MySQL, backup, replication, business continuity and disaster recovery), and now designs highly available PostgreSQL platforms on AWS at RealmOne, including SQL tuning, indexing and capacity planning. His skills list includes PostgreSQL, Oracle, MySQL, pgvector and OpenSearch.","q":"SQL, PostgreSQL, Oracle, MySQL, DBA, data engineering, RDS, Aurora, vector database"},
+ {"id":"security","title":"Cybersecurity and compliance experience","status":"current","text":"Cecil holds the CISSP. He worked with a Cybersecurity Directorate on dataflows, architectures and assessments at Northrop Grumman and Acclaim, applied secure access control in database work, contributed to business continuity and disaster recovery planning (business impact assessments, crisis management, risk analysis), and implements security, backup, replication and monitoring on AWS (IAM, KMS, GuardDuty) at RealmOne.","q":"security, cyber, CISSP, compliance, risk, encryption, governance, secure"},
+ {"id":"aiml","title":"AI and machine learning experience","status":"current","text":"At AWS Cecil built an XGBoost-based product that analyzes binary-level file data to detect corruption. He holds the AWS Certified Machine Learning - Specialty and Generative AI Developer - Professional certifications. His skills include LangChain, retrieval-augmented generation, prompt engineering, LoRA fine-tuning, multi-agent systems, tool calling and SageMaker and Bedrock. He built the RAG-based travel assistant in the NEC Tracker and is researching human-supervised agentic AI for rail.","q":"machine learning, ML, generative AI, GenAI, LLM, agentic, RAG, XGBoost, SageMaker, Bedrock, LangChain"},
+ {"id":"cloud","title":"Cloud and AWS experience","status":"current","text":"Cecil has worked on AWS professionally since February 2023 and holds five AWS certifications (Solutions Architect Associate and Professional, Developer Associate, Machine Learning Specialty, Generative AI Developer Professional). He has designed enterprise AWS architectures for scalability, reliability and cost efficiency, and builds PostgreSQL platforms and data pipelines on RDS, EC2 and S3. Skills include the Well-Architected Framework, CloudFormation, CI/CD, serverless, Lambda, EKS and multi-account governance.","q":"cloud, AWS, architecture, solutions architect, infrastructure, serverless, devops"},
+ {"id":"teaching","title":"Teaching","status":"current","text":"Since January 2025 Cecil is an Adjunct Professor in the Department of Computer Science at Middle Georgia State University. He teaches blockchain, AI in finance, financial data analytics, cybersecurity in digital payments and cloud-native architectures, using case studies and hands-on FinTech projects with AWS, Python and machine learning frameworks, and mentors students.","q":"professor, teach, adjunct, university, mentor, students, courses, education work"},
+ {"id":"leadership","title":"Leadership and architecture roles","status":"current","text":"Cecil is the TTO lead at RealmOne and was a Principal Cyber Systems Engineer at Northrop Grumman, where he drove technical direction for data science, engineering, development and testing. He has led AWS architecture design for enterprise customers and mentors students as an adjunct professor.","q":"lead, leadership, manage, principal, team, architect, senior"},
+ {"id":"early","title":"Earlier career","status":"current","text":"Before 2019 Cecil worked as a database administrator (Oracle, MySQL, business continuity and disaster recovery) at Engineering Solutions, a software engineer (Java, data provenance) at Nyla Technology Solutions, a systems engineer and SETA at Vencore, a database engineer at Xcelerate Solutions, and in data analyst and technician roles at Forfeiture Support Associates, the National Archives, SAIC and FedEx.","q":"early career, first job, started, before 2019, entry"},
+ {"id":"education","title":"Education","status":"current","text":"Cecil holds an M.S. in Information Technology (2018) and a B.S. in Software Development and Security (2021) from University of Maryland Global Campus, both with Upsilon Pi Epsilon honors, and a B.A. in American Studies from the University of Maryland (2010). He is a doctoral candidate at Middle Georgia State University. The doctorate is in progress and not yet awarded.","q":"degree, school, university, college, doctorate, PhD, masters, bachelors, graduate, is he a doctor, does he have a doctorate, does he have a PhD"},
+ {"id":"certs","title":"Certifications and expiration dates","status":"credential","text":"AWS Certified Generative AI Developer - Professional (valid through June 2029). AWS Certified Machine Learning - Specialty (August 2027). AWS Certified Solutions Architect - Professional (October 2027). AWS Certified Developer - Associate (July 2027). AWS Certified Solutions Architect - Associate (October 2027). CISSP (April 2029). Verify on Credly: https://www.credly.com/users/cecil-clarke/badges","q":"certifications, certs, credentials, AWS certified, CISSP, badges, credly"},
+ {"id":"skills","title":"Technical skills","status":"current","text":"Cloud and AWS: Well-Architected Framework, multi-account governance, cloud security, high availability, cost optimization, CloudFormation, CI/CD, serverless, Bedrock, SageMaker. GenAI: LangChain, retrieval-augmented generation, prompt engineering, LoRA fine-tuning, multi-agent systems, agent orchestration, tool calling, memory management. Data: PostgreSQL, Oracle, MySQL, Pandas, NumPy, pgvector, OpenSearch. Programming: Python, SQL, C++, Java. Rust is a language he is currently learning, not a claimed strength.","q":"skills, technologies, languages, tools, programming, Python, Rust, stack"},
+ {"id":"research","title":"Doctoral research","status":"planned","text":"Dissertation title: Agentic AI for Human-Supervised Command and Control of Northeast Corridor High-Speed Rail. Design: qualitative exploratory case study of conceptual feasibility, using document analysis and 12-18 semi-structured expert interviews (engineers, dispatchers, PTC and signal engineers, safety and human-factors experts). The output is a conceptual architecture. The use case is degraded-mode guidance for the locomotive engineer on Acela. The agent is recommend-only: it never issues traction or brake commands and never changes or acknowledges PTC. The engineer keeps authority. The research makes no claims about performance, safety or workload benefits. Simulation and quantitative evaluation are future work.","q":"dissertation, thesis, research, doctoral, study, PhD, rail research"},
+ {"id":"tracker","title":"NEC Tracker project","status":"current","text":"The NEC Tracker is a live Northeast Corridor train tracker built on the Amtraker feed. It includes a RAG-based travel assistant, service alerts derived from the live feed, and illustrative scenarios (degraded-mode guidance and recommend-only corridor decision support) used to prompt expert interviews. Scenario values are labeled observed, inferred or modeled, and the tracker is never used as research evidence. Reinforcement-learning simulator and A/B comparison views are future-work exploration. It is an independent project and not affiliated with Amtrak.","q":"tracker, project, Amtrak, train, app, demo, portfolio"},
+ {"id":"hmas","title":"Exploratory idea: hierarchical multi-agent architecture","status":"planned","text":"An exploratory direction, not a built or validated system: a tiered multi-agent architecture modeled on a rail dispatch center, with supervisory agents at the command center, optional zone agents, and small onboard agents fed by crew as additional humans in the loop. A further idea places agents at wayside nodes such as signals and detectors, with digital twin realization. Open concerns include communication limits, combinatorial complexity and training tractability. PTC remains the safety floor that agents cannot override.","q":"multi-agent, digital twin, future project, wayside, onboard agents, ideas"},
+ {"id":"quantum","title":"Interest in quantum and rail","status":"planned","text":"Cecil is exploring quantum-related ideas for high-speed rail: quantum annealing or QAOA for scheduling, post-quantum cryptography for signaling links, quantum sensing for positioning backup, and quantum-inspired classical optimizers as a benchmark. None has shown a proven advantage over classical methods in rail today. See the Quantum page.","q":"quantum, future project, high-speed rail ideas"},
+ {"id":"focus","title":"Focus areas","status":"planned","text":"Cecil's stated focus areas are trusted agentic AI, autonomous railway systems and safety-critical digital twins, with an emphasis on secure, responsible AI in highly regulated environments.","q":"interests, focus, specialization, what is he working toward, goals, future, what is he working on, working on now, current projects, busy with"},
+ {"id":"contact","title":"Contact","status":"current","text":"Connect with Cecil on LinkedIn: https://www.linkedin.com/in/cecilclarke/","q":"contact, hire, email, reach, connect, linkedin, consulting"}
 ]
+
